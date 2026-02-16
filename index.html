@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background:#0c0c12;
+color:white;
+overflow:hidden;
+}
+
+/* SKY */
+#sky{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(#1c1c2e,#050507);
+z-index:-1;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:shoot 3s linear infinite;
+}
+
+@keyframes shoot{
+0%{transform:translate(0,0);opacity:1}
+100%{transform:translate(-600px,600px);opacity:0}
+}
+
+section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+transition:1s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+position:absolute;
+}
+
+h1{
+font-family:Dancing Script;
+font-size:2.7em;
+}
+
+button{
+padding:14px 25px;
+border:none;
+border-radius:25px;
+background:#ff8c6a;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* CHAT */
+.chatbox{
+width:280px;
+background:#ffffff10;
+border-radius:20px;
+padding:15px;
+}
+
+.msg{
+margin:8px;
+padding:10px;
+border-radius:15px;
+max-width:70%;
+}
+
+.me{
+background:#ff8c6a;
+align-self:flex-end;
+}
+
+.her{
+background:#ffffff20;
+align-self:flex-start;
+}
+
+/* ENVELOPE */
+.envelope{
+width:200px;
+height:130px;
+background:#ffbfa3;
+position:relative;
+cursor:pointer;
+}
+
+.envelope::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:#ff8c6a;
+clip-path:polygon(0 0,50% 50%,100% 0);
+transition:1s;
+}
+
+.envelope.open::before{
+transform:rotateX(180deg);
+}
+
+/* LOVE FLOAT */
+.love{
+position:absolute;
+animation:float 4s linear forwards;
+font-size:25px;
+}
+
+@keyframes float{
+0%{opacity:1;transform:translateY(0)}
+100%{opacity:0;transform:translateY(-250px)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio autoplay loop>
+<source src="music.mp3">
+</audio>
+
+<!-- SECRET LOGIN -->
+<section id="p0">
+<h1>Masukin Password 💌</h1>
+<input id="pass" placeholder="Tanggal spesial">
+<button onclick="login()">Masuk</button>
+<p id="wrong"></p>
+</section>
+
+<!-- INTRO -->
+<section id="p1" class="hidden">
+<h1>Hai Kamu ❤️</h1>
+<p>Aku bikin sesuatu buat kamu...</p>
+<button onclick="next('p2')">Mulai</button>
+</section>
+
+<!-- FAKE CHAT -->
+<section id="p2" class="hidden">
+<h1>Chat Kita Dulu 😆</h1>
+
+<div class="chatbox" id="chat"></div>
+
+<button onclick="next('p3')">Next</button>
+</section>
+
+<!-- ENVELOPE -->
+<section id="p3" class="hidden">
+<h1>Buka Surat 💌</h1>
+<div class="envelope" onclick="openLetter(this)"></div>
+</section>
+
+<!-- LETTER -->
+<section id="p4" class="hidden">
+<h1>Untuk Kamu</h1>
+<p id="typing"></p>
+<button onclick="next('p5')">Voice Note</button>
+</section>
+
+<!-- VOICE NOTE -->
+<section id="p5" class="hidden">
+<h1>Dengerin Ini Ya 🎧</h1>
+
+<audio controls>
+<source src="voice.mp3">
+</audio>
+
+<button onclick="next('p6')">Unlock Surprise</button>
+</section>
+
+<!-- HADIAH RAHASIA -->
+<section id="p6" class="hidden">
+<h1>Klik Untuk Hadiah 🎁</h1>
+<button onclick="gift()">Open Gift</button>
+<p id="giftText"></p>
+</section>
+
+<!-- END -->
+<section id="p7" class="hidden">
+<h1>I Love You ❤️</h1>
+<p>Kamu hadiah terbaik.</p>
+</section>
+
+<script>
+
+/* PASSWORD */
+function login(){
+if(document.getElementById("pass").value==="123"){
+next("p1");
+}else{
+document.getElementById("wrong").innerText="Password salah 😝";
+}
+}
+
+/* NAV */
+function next(p){
+document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(p).classList.remove("hidden");
+spawnLove();
+}
+
+/* FAKE CHAT */
+let chats=[
+["her","Haiii"],
+["me","Hai cantik"],
+["her","Kamu kenapa baik banget"],
+["me","Karena kamu spesial"],
+];
+
+let c=0;
+
+function loadChat(){
+if(c<chats.length){
+let box=document.getElementById("chat");
+let div=document.createElement("div");
+
+div.classList.add("msg");
+div.classList.add(chats[c][0]);
+
+div.innerText=chats[c][1];
+box.appendChild(div);
+
+c++;
+setTimeout(loadChat,1000);
+}
+}
+loadChat();
+
+/* ENVELOPE */
+function openLetter(el){
+el.classList.add("open");
+setTimeout(()=>next("p4"),800);
+}
+
+/* TYPING LETTER */
+let msg="Selamat ulang tahun yaa. Terima kasih sudah hadir dan bikin hidup aku lebih berwarna ❤️";
+let i=0;
+
+function typing(){
+if(i<msg.length){
+document.getElementById("typing").innerHTML+=msg.charAt(i);
+i++;
+setTimeout(typing,40);
+}
+}
+typing();
+
+/* GIFT */
+function gift(){
+document.getElementById("giftText").innerText=
+"Hadiah aslinya tunggu aku kasih langsung 😆❤️";
+spawnLove();
+}
+
+/* LOVE FLOAT */
+function spawnLove(){
+let love=document.createElement("div");
+love.innerHTML="💖";
+love.classList.add("love");
+love.style.left=Math.random()*window.innerWidth+"px";
+love.style.top="60%";
+document.body.appendChild(love);
+setTimeout(()=>love.remove(),4000);
+}
+
+/* SHOOTING STAR */
+setInterval(()=>{
+let star=document.createElement("div");
+star.classList.add("star");
+star.style.top=Math.random()*window.innerHeight+"px";
+star.style.left=Math.random()*window.innerWidth+"px";
+document.getElementById("sky").appendChild(star);
+setTimeout(()=>star.remove(),3000);
+},900);
+
+</script>
+</body>
+</html>
